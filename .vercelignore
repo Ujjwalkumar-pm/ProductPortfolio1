@@ -1,0 +1,11 @@
+# Unrelated experiment dumps that were already in the repo — keep them out of
+# the deploy upload so builds stay lean. (Still tracked in git; not deployed.)
+yanliuos-main
+yanliuportfolio-main
+yanliuselfintro-main
+vibecodingplaylist-main
+extensionfocusnow-main
+*.zip
+e2e
+test-results
+playwright-report

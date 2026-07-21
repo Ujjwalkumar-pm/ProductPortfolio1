@@ -1,0 +1,152 @@
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Orbitron:wght@400;700;900&family=Lilita+One&family=Special+Elite&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 14px;
+  --background: #5dcfed;
+  --foreground: #000000;
+  --card: #c0c0c0;
+  --card-foreground: #000000;
+  --popover: #d4d0c8;
+  --popover-foreground: #000000;
+  --primary: #ff1493;
+  --primary-foreground: #ffffff;
+  --secondary: #ffd700;
+  --secondary-foreground: #000000;
+  --muted: #e8e8e8;
+  --muted-foreground: #444444;
+  --accent: #9966cc;
+  --accent-foreground: #ffffff;
+  --destructive: #ff0040;
+  --destructive-foreground: #ffffff;
+  --border: #808080;
+  --input: #ffffff;
+  --input-background: #ffffff;
+  --switch-background: #c0c0c0;
+  --font-weight-medium: 700;
+  --font-weight-normal: 400;
+  --ring: #ff1493;
+  --radius: 0rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: var(--font-size);
+  }
+
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "VT323", monospace;
+  }
+}
+
+/* Win98 scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  background: #c0c0c0;
+}
+::-webkit-scrollbar-thumb {
+  background: #808080;
+  border: 1px solid;
+  border-color: #fff #808080 #808080 #fff;
+}
+::-webkit-scrollbar-track {
+  background: #c0c0c0;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #999;
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* On phones the fixed decorations (clouds, flip phone, butterflies) overlap the
+   open window and hurt readability — hide them and tighten the icon rail. */
+@media (max-width: 768px) {
+  .y2k-decos {
+    display: none;
+  }
+  .y2k-layout {
+    padding-left: 68px !important;
+  }
+  .y2k-icons {
+    width: 68px !important;
+    padding: 10px 4px !important;
+    gap: 10px !important;
+  }
+  .y2k-main {
+    padding: 8px 8px 40px !important;
+  }
+}
+
+/* Decoration animations (from the Y2K export) */
+@keyframes flapFloat {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(3deg);
+  }
+}
+@keyframes flapFloatMirror {
+  0%,
+  100% {
+    transform: scaleX(-1) translateY(0px) rotate(-15deg);
+  }
+  50% {
+    transform: scaleX(-1) translateY(-10px) rotate(-12deg);
+  }
+}
+@keyframes spinStar {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
